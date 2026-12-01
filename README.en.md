@@ -81,7 +81,7 @@ There is no browser-side component; there is no `dsh.client` declaration.
 
 1. Open **Plugins** (Plugin Manager) in Harness.
 2. Enter the package's **absolute** folder path in **Install bundle**:
-   `E:\Harness\AI-Project-Engine`, or the full path of the distributed `.tgz` file.
+   the full path of the package folder, or the full path of the distributed `.tgz` file.
    Relative paths are rejected; the `file:` or `link:` prefix is accepted.
 3. Confirm. The profile adds the plugin to its bundle list and loads it.
 

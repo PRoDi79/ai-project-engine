@@ -81,7 +81,7 @@ Tarayıcı tarafı bileşeni yoktur; `dsh.client` bildirimi bulunmaz.
 
 1. Harness içinde **Eklentiler** (Plugin Manager) görünümünü açın.
 2. **Paket kur** / **Install bundle** alanına paketin **mutlak** klasör yolunu yazın:
-   `E:\Harness\AI-Project-Engine` ya da dağıtım `.tgz` dosyasının tam yolu.
+   paket klasörünün tam yolu ya da dağıtım `.tgz` dosyasının tam yolu.
    Göreli yol kabul edilmez; `file:` veya `link:` öneki kullanılabilir.
 3. Onaylayın. Kurulum sonrası profil, eklentiyi paket listesine ekler ve yükler.
 

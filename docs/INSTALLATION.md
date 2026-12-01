@@ -33,7 +33,7 @@ Copy-Item "$env:USERPROFILE\.dsh\profiles\desktop\cordis.patch.yml" "$env:USERPR
 
 1. Harness'ta **Eklentiler** görünümünü açın.
 2. **Paket kur** alanına paketin **mutlak** yolunu girin:
-   - klasör olarak: `E:\Harness\AI-Project-Engine`
+   - klasör olarak: `<paket klasörünün tam yolu>`
    - veya dağıtım arşivi olarak: `C:\İndirilenler\ai-project-engine-1.1.0.tgz`
 3. İstenen onayı verin.
 4. Harness eklentiyi kurar, profil paket listesine ekler ve yükler.
