@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI Project Engine",
+    "description": "AI ajanlarına ortak mühendislik kurallarını, proje şablonlarını ve proje hafızası düzenini kazandırır.",
+    "detail": "docs/DETAIL.tr.md"
+  }
+}

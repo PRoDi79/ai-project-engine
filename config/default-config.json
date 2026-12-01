@@ -1,0 +1,15 @@
+{
+  "$comment": "AI Project Engine varsayılan yapılandırması. Bu dosya çalışma anında okunmaz; şemanın (src/config.js) varsayılanlarının okunabilir kopyasıdır ve testlerde şemayla eşleştiği doğrulanır. Gerçek ayarlar profil içindeki cordis.patch.yml üzerinden yapılır.",
+  "enabled": true,
+  "master": true,
+  "safety": true,
+  "development": true,
+  "research": true,
+  "modelAdapters": true,
+  "taskPackage": "auto",
+  "stance": true,
+  "sectionOrder": 40,
+  "maxSectionChars": 0,
+  "skills": true,
+  "commands": true
+}

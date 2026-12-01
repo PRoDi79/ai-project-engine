@@ -1,0 +1,61 @@
+# AI Project Engine — paket doğrulama ve sürüm arşivi
+#
+# Bu iş akışı hiçbir yere yayın yapmaz: yalnız tutarlılık denetimlerini çalıştırır ve
+# doğrulama geçerse bir `.tgz` arşivini iş akışı çıktısı olarak üretir. GitHub Deposu
+# oluşturma, etiketleme, Release veya npm yayını kullanıcı onayına bağlıdır.
+
+name: package
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Tutarlılık denetimleri
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+
+      - name: Bağımlılıkları kur
+        run: npm install --no-audit --no-fund
+
+      - name: Tutarlılık denetimleri
+        run: npm test
+
+      - name: Kural belgeleri pakette mi
+        run: |
+          test -f kodlama/kurallari/MASTER-RULES.md
+          test -f kodlama/kurallari/SAFETY-RULES.md
+          test -f kodlama/kurallari/DEVELOPMENT-RULES.md
+          test -f kodlama/kurallari/RESEARCH-RULES.md
+          test -f kodlama/kurallari/MODEL-ADAPTERS.md
+          test -f kodlama/sablonlar/PROJECT-TEMPLATE.md
+          test -f kodlama/sablonlar/PROJECT-STATE-TEMPLATE.md
+          test -f cordis.patch.yml
+          test -f icon.svg
+
+      - name: Sürüm arşivi üret
+        run: npm pack --pack-destination dist
+
+      - name: Arşiv adını yazdır
+        run: ls -l dist
+
+      - name: Arşivi yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-project-engine
+          path: dist/*.tgz
+          if-no-files-found: error
+          retention-days: 30

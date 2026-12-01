@@ -1,0 +1,19 @@
+# AI Project Engine — bundle patch katmanı.
+#
+# Aşağıdaki tek satır, bu paketin Host girişini (`src/main.js`) masaüstü
+# profilinde sade bir Cordis eklentisi olarak bağlar. Eklenti sistem istemi
+# bölümleri, yetenekler ve komutlar kaydeder; tarayıcı tarafı yoktur, bu yüzden
+# package.json içinde `dsh.client` bildirimi bulunmaz.
+#
+# İsteğe bağlı geçersiz kılmalar (yorumu kaldırıp düzenleyin; her anahtar eklenti
+# Config şemasıyla doğrulanır, ayrıntı: docs/CONFIGURATION.md):
+#
+# - id: ai-project-engine
+#   config:
+#     taskPackage: development
+#     sectionOrder: 40
+#     maxSectionChars: 0
+#     research: false
+- insert:
+    - id: ai-project-engine
+      name: ai-project-engine

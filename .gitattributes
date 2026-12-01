@@ -1,0 +1,13 @@
+# Satır sonlarını normalize etme: kural belgelerinin SHA-256 özetleri LF üzerinden
+# hesaplanır. Bu ayar olmadan Windows'ta checkout edilen dosyalar CRLF'e dönüşür ve
+# `test/digests.json` karşılaştırması her ortamda değil yalnızca bazılarında geçer.
+* text=auto eol=lf
+
+# İkili dosyalar
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.tgz binary

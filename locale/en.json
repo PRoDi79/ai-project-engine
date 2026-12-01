@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI Project Engine",
+    "description": "Gives AI agents a shared set of engineering rules, project templates, and a project-memory layout.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

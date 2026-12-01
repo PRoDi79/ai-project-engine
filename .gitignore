@@ -1,0 +1,40 @@
+# Bağımlılıklar
+node_modules/
+.pnpm-store/
+
+# Dağıtım çıktıları
+*.tgz
+*.tar.gz
+dist/
+release/
+out/
+
+# Test ve geçici dosyalar
+tmp/
+temp/
+*.log
+*.tmp
+coverage/
+
+# Editör / işletim sistemi
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Sırlar ve kişisel veriler
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+secrets.*
+credentials.*
+
+# Kişisel yollar veya kullanıcı verisi içerebilecek dosyalar
+*.local.json
+*.private.md
+PROJECT-STATE.md
