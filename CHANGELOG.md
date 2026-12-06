@@ -9,10 +9,14 @@ Sürüm numarası üç yerde birlikte tutulur ve `test/consistency.mjs` ile dene
 2. bu dosyanın en üst sürüm başlığı
 3. `/proje` komutunun gösterdiği sürüm (`src/commands/index.js`)
 
-## [Yayınlanmadı]
+## [1.1.1]
 
-- GitHub deposu, sürüm etiketi ve npm yayını henüz yapılmadı; yayın adımları
-  kullanıcı onayına bağlıdır (bkz. README "Yayınlama").
+### Değişti
+
+- `src/main.js` Cordis yaşam döngüsü için `ctx.inject(['systemPrompt' | 'skills' | 'commands'], ...)` kullanır; servisler eklentiden sonra başlasa veya HMR ile yeniden yüklense bile bölümler, yetenekler ve komutlar güvenilir biçimde kaydedilir.
+- `package.json` → `exports` alanına `./icon`, `./icon.svg` ve `./docs/*.md` eklendi.
+- `.github/workflows/package.yml` içindeki `dist` klasörü eksikliğinden kaynaklanan `npm pack` hatası düzeltildi ve `v*` etiketlerinde otomatik GitHub Release `.tgz` yayını eklendi.
+- `README.md`, `README.en.md` ve `docs/INSTALLATION.md` doğrudan GitHub üzerinden kurulum adımlarıyla (`github:PRoDi79/ai-project-engine` ve `https://github.com/PRoDi79/ai-project-engine`) güncellendi.
 
 ## [1.1.0]
 

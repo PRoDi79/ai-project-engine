@@ -1,14 +1,15 @@
-# AI Project Engine — paket doğrulama ve sürüm arşivi
+# AI Project Engine — paket doğrulama, sürüm arşivi ve etiketli Release yayını
 #
-# Bu iş akışı hiçbir yere yayın yapmaz: yalnız tutarlılık denetimlerini çalıştırır ve
-# doğrulama geçerse bir `.tgz` arşivini iş akışı çıktısı olarak üretir. GitHub Deposu
-# oluşturma, etiketleme, Release veya npm yayını kullanıcı onayına bağlıdır.
+# Her push ve pull request'te tutarlılık denetimlerini çalıştırır ve `.tgz` arşivini
+# iş akışı çıktısı olarak üretir. `v*` etiketi itildiğinde aynı `.tgz` dosyasını
+# otomatik olarak GitHub Release'e ekler.
 
 name: package
 
 on:
   push:
     branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -47,7 +48,9 @@ jobs:
           test -f icon.svg
 
       - name: Sürüm arşivi üret
-        run: npm pack --pack-destination dist
+        run: |
+          mkdir -p dist
+          npm pack --pack-destination dist
 
       - name: Arşiv adını yazdır
         run: ls -l dist
@@ -59,3 +62,32 @@ jobs:
           path: dist/*.tgz
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    name: GitHub Release yayınla
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Arşivi indir
+        uses: actions/download-artifact@v4
+        with:
+          name: ai-project-engine
+          path: dist
+
+      - name: Release oluştur veya güncelle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          TGZ=$(ls dist/*.tgz | head -n 1)
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$TGZ" --clobber --repo "${{ github.repository }}"
+          else
+            gh release create "$TAG" "$TGZ" \
+              --repo "${{ github.repository }}" \
+              --title "AI Project Engine ${TAG#v}" \
+              --generate-notes
+          fi

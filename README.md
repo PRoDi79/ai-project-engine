@@ -10,7 +10,7 @@ korumaktır: aynı kanıt etiketleri, aynı kabul kriteri mantığı, aynı risk
 > Bu eklenti **kuralları taşır**, kural uydurmaz. Paketlenen belgeler kaynak projedeki
 > metinlerin bayt bayt aynı kopyalarıdır.
 
-- Sürüm: **1.1.0**
+- Sürüm: **1.1.1**
 - Lisans: **MIT** (bkz. [LICENSE](LICENSE))
 - İngilizce tanıtım: [README.en.md](README.en.md)
 
@@ -77,15 +77,30 @@ Tarayıcı tarafı bileşeni yoktur; `dsh.client` bildirimi bulunmaz.
 
 ## Kurulum
 
-### 1. Eklenti yöneticisinden (önerilen)
+### 1. Doğrudan GitHub üzerinden (önerilen)
+
+- **Harness Eklenti Yöneticisi (Desktop / Web):** **Eklentiler → Paket kur / Install bundle** alanına şu adreslerden birini girin:
+  - `https://github.com/PRoDi79/ai-project-engine`
+  - `github:PRoDi79/ai-project-engine`
+  - veya Release arşivi: `https://github.com/PRoDi79/ai-project-engine/releases/latest/download/ai-project-engine-1.1.1.tgz`
+- **Komut satırı (`dsh` CLI):**
+
+  ```powershell
+  # Web profili
+  dsh plugin --profile web add github:PRoDi79/ai-project-engine
+
+  # Desktop profili (Harness Desktop kapalıyken)
+  dsh plugin --profile desktop add github:PRoDi79/ai-project-engine
+  ```
+
+### 2. Yerel klasör veya `.tgz` dosyasından
 
 1. Harness içinde **Eklentiler** (Plugin Manager) görünümünü açın.
-2. **Paket kur** / **Install bundle** alanına paketin **mutlak** klasör yolunu yazın:
-   paket klasörünün tam yolu ya da dağıtım `.tgz` dosyasının tam yolu.
+2. **Paket kur** / **Install bundle** alanına paketin **mutlak** klasör yolunu ya da dağıtım `.tgz` dosyasının tam yolunu yazın.
    Göreli yol kabul edilmez; `file:` veya `link:` öneki kullanılabilir.
 3. Onaylayın. Kurulum sonrası profil, eklentiyi paket listesine ekler ve yükler.
 
-### 2. Profil dosyasından
+### 3. Profil dosyasından
 
 `<profil>/package.json` içindeki `dependencies` ve `dsh.profile.bundles` alanlarına eklenti
 adını ekleyip Harness'ı yeniden başlatın. Ayrıntılı adımlar: [docs/INSTALLATION.md](docs/INSTALLATION.md).
@@ -218,8 +233,6 @@ Ayrıntı: [docs/INSTALLATION.md](docs/INSTALLATION.md#kaldırma).
 
 ## Yayınlama durumu
 
-Bu depo **yayına hazırlanmıştır** ancak henüz yayınlanmamıştır:
-
-- GitHub deposu **oluşturulmadı**, hiçbir dosya **yüklenmedi**, sürüm **etiketlenmedi**.
-- `.gitignore`, `LICENSE` (MIT), `CHANGELOG.md` ve `.github/workflows/package.yml` hazırdır.
-- Yayın (depo oluşturma, `git push`, GitHub Release, npm yayını) **kullanıcı onayına bağlıdır**.
+- Depo GitHub'da yayındadır: `https://github.com/PRoDi79/ai-project-engine`
+- `.github/workflows/package.yml` her push/PR'da tutarlılık testlerini çalıştırıp `.tgz` paketi üretir; `v*` etiketlerinde GitHub Release'e otomatik olarak ekler.
+- Doğrudan GitHub deposundan (`github:PRoDi79/ai-project-engine`) veya Release `.tgz` arşivinden kurulabilir.

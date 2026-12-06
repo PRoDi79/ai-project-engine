@@ -73,7 +73,7 @@ function statusReport(config) {
   return [
     '# AI Project Engine — durum',
     '',
-    'Sürüm: 1.1.0',
+    'Sürüm: 1.1.1',
     `Etkin: ${config.enabled ? 'evet' : 'hayır'}`,
     `Sistem istemine eklenen kural bölümü: ${enabled.length}`,
     `Görev paketi: ${config.taskPackage} — ${TASK_PACKAGE_LABELS[config.taskPackage]}`,

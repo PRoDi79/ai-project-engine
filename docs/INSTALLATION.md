@@ -5,7 +5,7 @@ kurulacağını, güncelleneceğini ve kaldırılacağını adım adım anlatır
 alınabilir; eklenti hiçbir kalıcı kullanıcı verisi yazmaz.
 
 - Eklenti adı: `ai-project-engine`
-- Sürüm: `1.1.0`
+- Sürüm: `1.1.1`
 - Gereken DSH: `>=0.2.1-rc.3 <0.3.0`
 - Doğrulandığı sürüm: `0.2.2-rc.5` (masaüstü profili)
 
@@ -29,12 +29,33 @@ Copy-Item "$env:USERPROFILE\.dsh\profiles\desktop\package.json"    "$env:USERPRO
 Copy-Item "$env:USERPROFILE\.dsh\profiles\desktop\cordis.patch.yml" "$env:USERPROFILE\Desktop\cordis.patch.yml.bak"
 ```
 
-## 2. Kurulum — Eklenti yöneticisi (önerilen)
+## 2. Kurulum — Eklenti yöneticisi veya CLI (önerilen)
+
+### Doğrudan GitHub üzerinden
+
+1. Harness'ta **Eklentiler** görünümünü açın.
+2. **Paket kur** / **Install bundle** alanına aşağıdakilerden birini girin:
+   - GitHub adresi: `https://github.com/PRoDi79/ai-project-engine`
+   - GitHub kısa adı: `github:PRoDi79/ai-project-engine`
+   - veya Release arşivi URL'si: `https://github.com/PRoDi79/ai-project-engine/releases/latest/download/ai-project-engine-1.1.1.tgz`
+3. İstenen onayı verin. Harness eklentiyi kurar, profil paket listesine ekler ve yükler.
+
+Komut satırından kurmak için:
+
+```powershell
+# Web profili
+dsh plugin --profile web add github:PRoDi79/ai-project-engine
+
+# Desktop profili (Harness Desktop tamamen kapalıyken)
+dsh plugin --profile desktop add github:PRoDi79/ai-project-engine
+```
+
+### Yerel klasör veya `.tgz` dosyasından
 
 1. Harness'ta **Eklentiler** görünümünü açın.
 2. **Paket kur** alanına paketin **mutlak** yolunu girin:
    - klasör olarak: `<paket klasörünün tam yolu>`
-   - veya dağıtım arşivi olarak: `C:\İndirilenler\ai-project-engine-1.1.0.tgz`
+   - veya dağıtım arşivi olarak: `C:\İndirilenler\ai-project-engine-1.1.1.tgz`
 3. İstenen onayı verin.
 4. Harness eklentiyi kurar, profil paket listesine ekler ve yükler.
 

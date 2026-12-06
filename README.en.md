@@ -10,7 +10,7 @@ same acceptance-criteria reasoning, the same risk and approval boundaries.
 > This plugin **carries** rules; it does not invent them. The bundled documents are byte-identical
 > copies of the source project's texts.
 
-- Version: **1.1.0**
+- Version: **1.1.1**
 - License: **MIT** (see [LICENSE](LICENSE))
 - Turkish documentation: [README.md](README.md)
 
@@ -77,15 +77,30 @@ There is no browser-side component; there is no `dsh.client` declaration.
 
 ## Installation
 
-### 1. From the plugin manager (recommended)
+### 1. Directly from GitHub (recommended)
+
+- **Harness Plugin Manager (Desktop / Web):** Open **Plugins → Install bundle** and enter one of:
+  - `https://github.com/PRoDi79/ai-project-engine`
+  - `github:PRoDi79/ai-project-engine`
+  - or the Release tarball URL: `https://github.com/PRoDi79/ai-project-engine/releases/latest/download/ai-project-engine-1.1.1.tgz`
+- **CLI (`dsh`):**
+
+  ```powershell
+  # Web profile
+  dsh plugin --profile web add github:PRoDi79/ai-project-engine
+
+  # Desktop profile (while Harness Desktop is fully closed)
+  dsh plugin --profile desktop add github:PRoDi79/ai-project-engine
+  ```
+
+### 2. From a local folder or `.tgz` file
 
 1. Open **Plugins** (Plugin Manager) in Harness.
-2. Enter the package's **absolute** folder path in **Install bundle**:
-   the full path of the package folder, or the full path of the distributed `.tgz` file.
+2. Enter the package's **absolute** folder path or `.tgz` file path in **Install bundle**.
    Relative paths are rejected; the `file:` or `link:` prefix is accepted.
 3. Confirm. The profile adds the plugin to its bundle list and loads it.
 
-### 2. From the profile files
+### 3. From the profile files
 
 Add the plugin name to `<profile>/package.json` in both `dependencies` and
 `dsh.profile.bundles`, then restart Harness. Full steps: [docs/INSTALLATION.md](docs/INSTALLATION.md).
@@ -218,9 +233,6 @@ Details: [docs/INSTALLATION.md](docs/INSTALLATION.md#kaldırma).
 
 ## Release status
 
-This repository is **prepared for release** but not released:
-
-- No GitHub repository was **created**, no file was **uploaded**, no version was **tagged**.
-- `.gitignore`, `LICENSE` (MIT), `CHANGELOG.md`, and `.github/workflows/package.yml` are ready.
-- Publishing (creating a repository, `git push`, a GitHub Release, an npm publish) **requires user
-  approval**.
+- Published on GitHub: `https://github.com/PRoDi79/ai-project-engine`
+- `.github/workflows/package.yml` runs consistency checks and packs `.tgz` on every push/PR, and attaches the tarball to GitHub Releases on `v*` tags.
+- Installable directly from GitHub (`github:PRoDi79/ai-project-engine` or `https://github.com/PRoDi79/ai-project-engine`) or from Release `.tgz` assets.

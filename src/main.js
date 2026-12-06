@@ -59,29 +59,46 @@ export function apply(ctx, config) {
     return
   }
 
-  const sections = registerRuleSections(ctx, config, logger)
-  state.sections = sections.registered.map(entry => entry.name)
-  state.missing = sections.missing
-  state.systemPromptSupported = sections.supported
+  const mountSections = scope => {
+    const sections = registerRuleSections(scope, config, logger)
+    state.sections = sections.registered.map(entry => entry.name)
+    state.missing = sections.missing
+    state.systemPromptSupported = sections.supported
+    if (sections.supported) {
+      logger.info(`AI Project Engine kural bölümleri yüklendi: ${state.sections.length} bölüm.`)
+    }
+  }
 
-  if (config.skills) {
-    const skills = registerTemplateSkills(ctx, logger)
+  const mountSkills = scope => {
+    const skills = registerTemplateSkills(scope, logger)
     state.skills = skills.registered.map(entry => entry.name)
-    if (!skills.supported) logger.info('skills servisi bulunamadı; proje şablonları yetenek olarak sunulmadı.')
+    if (!skills.supported) {
+      logger.info('skills servisi bulunamadı; proje şablonları yetenek olarak sunulmadı.')
+    } else if (state.skills.length > 0) {
+      logger.info(`AI Project Engine yetenekleri yüklendi: ${state.skills.length} yetenek.`)
+    }
   }
 
-  if (config.commands) {
-    const commands = registerCommands(ctx, config, logger)
+  const mountCommands = scope => {
+    const commands = registerCommands(scope, config, logger)
     state.commands = commands.registered
-    if (!commands.supported) logger.info(`komutlar kaydedilmedi: ${commands.reason}`)
+    if (!commands.supported) {
+      logger.info(`komutlar kaydedilmedi: ${commands.reason}`)
+    } else if (state.commands.length > 0) {
+      logger.info(`AI Project Engine komutları yüklendi: ${state.commands.length} komut.`)
+    }
   }
 
-  const summary = [
-    `${state.sections.length} kural bölümü`,
-    `${state.skills.length} yetenek`,
-    `${state.commands.length} komut`,
-  ].join(', ')
-  logger.info(`AI Project Engine yüklendi: ${summary}.`)
+  if (typeof ctx?.inject === 'function') {
+    ctx.inject(['systemPrompt'], mountSections)
+    if (config.skills) ctx.inject(['skills'], mountSkills)
+    if (config.commands) ctx.inject(['commands'], mountCommands)
+    return
+  }
+
+  mountSections(ctx)
+  if (config.skills) mountSkills(ctx)
+  if (config.commands) mountCommands(ctx)
 }
 
 /**
